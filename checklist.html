@@ -1,227 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Website QA Portal — Client Quality Assessment</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-
-        header {
-            padding: 20px 30px;
-            background: #1e293b;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 22px;
-            color: #f1f5f9;
-        }
-
-        main {
-            padding: 30px;
-        }
-
-        section {
-            background: #1e293b;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            padding: 20px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-        }
-
-        h2 {
-            color: #93c5fd;
-            margin-top: 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        th,
-        td {
-            border: 1px solid #334155;
-            padding: 8px;
-            vertical-align: top;
-        }
-
-        th {
-            background: #0f172a;
-            color: #f8fafc;
-            text-align: left;
-        }
-
-        tr:nth-child(even) {
-            background: #111827;
-        }
-
-        input,
-        select,
-        textarea {
-            background: #0f172a;
-            border: 1px solid #475569;
-            color: #f8fafc;
-            border-radius: 5px;
-            padding: 6px;
-            width: 100%;
-        }
-
-        label {
-            font-size: 14px;
-            display: block;
-            margin-bottom: 4px;
-            color: #cbd5e1;
-        }
-
-        button {
-            background: #3b82f6;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            margin-top: 12px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #2563eb;
-        }
-
-        footer {
-            background: #1e293b;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website QA Portal — Client Quality Assessment</title>
+  <style>
+    :root{
+      --bg:#0b1220;--card:#111827;--muted:#94a3b8;--text:#e5e7eb;--brand:#60a5fa;--accent:#22c55e;--warn:#fbbf24;--bad:#ef4444;--line:#1f2937
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0b1220,#0b1220 60%,#0a0f1a);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Sego UI,Roboto,Helvetica,Arial}
+    header{padding:22px 28px;background:linear-gradient(90deg,#0f172a,#0f172a 50%,#111a2b);border-bottom:1px solid #0b1220;display:flex;align-items:center;gap:16px}
+    header img{height:40px;width:auto;object-fit:contain}
+    header .t{display:flex;flex-direction:column}
+    header h1{margin:0;font-size:20px;letter-spacing:.3px}
+    header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    main{padding:28px}
+    section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+    .sec-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+    .sec-head h2{margin:0;font-size:16px;color:#93c5fd}
+    .pad{padding:16px}
+    label{font-size:13px;color:var(--muted);display:block;margin:8px 0 6px}
+    input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;background:#0b1220;border:1px solid #263241;color:var(--text)}
+    textarea{min-height:90px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .col6{grid-column:span 6}
+    .col4{grid-column:span 4}
+    .col3{grid-column:span 3}
+    .col12{grid-column:span 12}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{appearance:none;border:1px solid #294164;background:#0e1a2e;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}
+    .btn:hover{background:#12213a}
+    .btn.primary{border-color:transparent;background:linear-gradient(180deg,#60a5fa,#3b82f6);color:#081018;font-weight:600}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid #22324a;background:#0b1220;color:var(--muted)}
+    .badge.ok{background:rgba(34,197,94,.15);color:#d1fae5;border-color:rgba(34,197,94,.25)}
+    .badge.warn{background:rgba(251,191,36,.15);color:#fef3c7;border-color:rgba(251,191,36,.25)}
+    .badge.bad{background:rgba(239,68,68,.15);color:#fee2e2;border-color:rgba(239,68,68,.25)}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid var(--line);padding:10px;vertical-align:top}
+    th{background:#0f172a;text-align:left}
+    tbody tr:nth-child(even){background:#0e1726}
+    .footer{padding:14px 18px;color:var(--muted);text-align:center}
+    .logo-uploader{display:flex;align-items:center;gap:10px}
+    .score-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .meter{height:8px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:1;min-width:180px}
+    .meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#60a5fa);transition:width .3s ease}
+    @media (max-width: 960px){.col6,.col4,.col3{grid-column:span 12}}
+  </style>
 </head>
-
 <body>
-    <header>
-        <h1>Website Quality Assurance Portal</h1>
-        <p>Checking overall functional requirements of your Website</p>
-    </header>
-    <main>
-        <section>
-            <h2>Client & QA Details</h2>
-            <label>Website Name / URL</label><input id="siteName" placeholder="e.g. www.clientwebsite.com">
-            <label>Client / Organization</label><input id="clientName" placeholder="e.g. BrightPath Solutions">
-            <label>QA Analyst / Tester</label><input id="qaName" placeholder="e.g. Judercio Nhauche">
-            <label>Review Date</label><input id="reviewDate" type="date">
-            <label>Overall Rating (1-10)</label><input id="rating" type="number" min="1" max="10" step="0.5">
-            <label>General Observations</label><textarea id="observations" rows="4"
-                placeholder="Add remarks about the site design, performance, and user experience..."></textarea>
-        </section>
+  <header>
+    <img id="brandLogo" alt="Logo" src="" onerror="this.style.display='none'"/>
+    <div class="t">
+      <h1>Website Quality Assurance Portal</h1>
+      <p>Client-focused functional QA with automated grading & branded PDF</p>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="sec-head"><h2>Client & QA Details</h2>
+        <div class="actions">
+          <span class="badge" id="gradeBadge">Score: 0% — Not Rated</span>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="grid">
+          <div class="col6">
+            <label>Website Name / URL</label>
+            <input id="siteName" placeholder="e.g. https://www.client.com">
+          </div>
+          <div class="col6">
+            <label>Client / Organization</label>
+            <input id="clientName" placeholder="e.g. Clean Plate Labs">
+          </div>
+          <div class="col4">
+            <label>QA Analyst / Tester</label>
+            <input id="qaName" placeholder="e.g. Judercio Nhauche">
+          </div>
+          <div class="col4">
+            <label>Review Date</label>
+            <input id="reviewDate" type="date">
+          </div>
+          <div class="col4">
+            <label>Overall Rating (1–10)</label>
+            <input id="rating" type="number" min="1" max="10" step="0.5">
+          </div>
+          <div class="col12">
+            <label>General Observations</label>
+            <textarea id="observations" rows="4" placeholder="Key findings, UX notes, defects summary…"></textarea>
+          </div>
+          <div class="col12">
+            <label class="logo-uploader">Upload Logo (PNG/JPG/SVG) — left-aligned in PDF <input id="logoInput" type="file" accept="image/*"></label>
+          </div>
+        </div>
+        <div class="score-line" style="margin-top:10px">
+          <div class="meter"><i id="meter"></i></div>
+          <span class="badge">Done=1 • In‑Progress=0.5 • Pending/N/A=0</span>
+        </div>
+      </div>
+    </section>
 
-        <section id="qa-list">
-            <h2>Functional Requirements Checklist</h2>
-            <table id="qaTable">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Category</th>
-                        <th>Checklist Item</th>
-                        <th>Status</th>
-                        <th>Comments</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-            <button id="downloadPDF">Download PDF Report</button>
-        </section>
-    </main>
-    <footer>
-        &copy; 2025 BrightPath QA | All rights reserved.
-    </footer>
+    <section id="qa-list">
+      <div class="sec-head"><h2>Functional Requirements Checklist</h2>
+        <div class="actions">
+          <button class="btn" id="exportCsv">Export CSV</button>
+          <button class="btn primary" id="downloadPDF">Download PDF Report</button>
+        </div>
+      </div>
+      <div class="pad">
+        <table id="qaTable">
+          <thead>
+            <tr>
+              <th style="width:48px">#</th>
+              <th style="width:220px">Category</th>
+              <th>Checklist Item</th>
+              <th style="width:160px">Status</th>
+              <th style="width:260px">Comments</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
-    <script>
-        const checklist = [
-            { category: 'Functionality Testing', item: 'All pages load without errors (404, 500, etc.)' },
-            { category: 'Functionality Testing', item: 'Navigation menu links work correctly' },
-            { category: 'Functionality Testing', item: 'Contact forms submit successfully and send emails' },
-            { category: 'Functionality Testing', item: 'Search functionality works as expected' },
-            { category: 'Functionality Testing', item: 'Social media icons link to correct profiles' },
-            { category: 'Functionality Testing', item: 'External links open in a new tab (if intended)' },
-            { category: 'Functionality Testing', item: 'Internal links are not broken' },
-            { category: 'Functionality Testing', item: 'Login/registration process is functional' },
-            { category: 'Functionality Testing', item: 'Amelia Booking forms function correctly (with notifications)' },
-            { category: 'Content Verification', item: 'All text is proofread and correct' },
-            { category: 'Content Verification', item: 'Copyright and footer info is updated' },
-            { category: 'Content Verification', item: 'Dummy content removed' },
-            { category: 'Backup & Launch Readiness', item: 'Backup plugin installed and configured' },
-            { category: 'Backup & Launch Readiness', item: 'Full site backup taken before going live' },
-            { category: 'Backup & Launch Readiness', item: 'Legal pages (Privacy Policy, T&C) are in place' },
-            { category: 'Backup & Launch Readiness', item: 'Maintenance mode is off or scheduled properly' },
-            { category: 'Backup & Launch Readiness', item: 'Redirects are set correctly (if domain/site structure changed)' },
-            { category: 'Analytics & Tracking', item: 'Google Analytics (GA4) properly installed' },
-            { category: 'Analytics & Tracking', item: 'Google Tag Manager is set up correctly' },
-            { category: 'Analytics & Tracking', item: 'Facebook Pixel or other trackers installed (if required)' },
-            { category: 'Analytics & Tracking', item: 'Conversion goals/events are tracked' },
-        ];
+    <div class="footer">Generated by BrightPath QA System © 2025</div>
+  </main>
 
-        const tbody = document.querySelector('#qaTable tbody');
-        checklist.forEach((item, idx) => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td>${idx + 1}</td><td>${item.category}</td><td>${item.item}</td>
-      <td><select><option>Pending</option><option>In Progress</option><option>Done</option><option>N/A</option></select></td>
-      <td contenteditable='true'></td>`;
-            tbody.appendChild(tr);
-        });
+  <!-- Libraries for PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 
-        document.getElementById('downloadPDF').addEventListener('click', () => {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
-            const site = document.getElementById('siteName').value || 'N/A';
-            const client = document.getElementById('clientName').value || 'N/A';
-            const qa = document.getElementById('qaName').value || 'N/A';
-            const date = document.getElementById('reviewDate').value || new Date().toLocaleDateString();
-            const rating = document.getElementById('rating').value || 'N/A';
-            const obs = document.getElementById('observations').value || '';
+  <script>
+    // ===== Checklist (from your Excel requirements) =====
+    const checklist = [
+      { category: 'Functionality Testing', item: 'All pages load without errors (404, 500, etc.)' },
+      { category: 'Functionality Testing', item: 'Navigation menu links work correctly' },
+      { category: 'Functionality Testing', item: 'Contact forms submit successfully and send emails' },
+      { category: 'Functionality Testing', item: 'Search functionality works as expected' },
+      { category: 'Functionality Testing', item: 'Social media icons link to correct profiles' },
+      { category: 'Functionality Testing', item: 'External links open in a new tab (if intended)' },
+      { category: 'Functionality Testing', item: 'Internal links are not broken' },
+      { category: 'Functionality Testing', item: 'Login/registration process is functional' },
+      { category: 'Functionality Testing', item: 'Amelia Booking forms function correctly (with notifications)' },
+      { category: 'Content Verification', item: 'All text is proofread and correct' },
+      { category: 'Content Verification', item: 'Copyright and footer info is updated' },
+      { category: 'Content Verification', item: 'Dummy content removed' },
+      { category: 'Backup & Launch Readiness', item: 'Backup plugin installed and configured' },
+      { category: 'Backup & Launch Readiness', item: 'Full site backup taken before going live' },
+      { category: 'Backup & Launch Readiness', item: 'Legal pages (Privacy Policy, T&C) are in place' },
+      { category: 'Backup & Launch Readiness', item: 'Maintenance mode is off or scheduled properly' },
+      { category: 'Backup & Launch Readiness', item: 'Redirects are set correctly (if domain/site structure changed)' },
+      { category: 'Analytics & Tracking', item: 'Google Analytics (GA4) properly installed' },
+      { category: 'Analytics & Tracking', item: 'Google Tag Manager is set up correctly' },
+      { category: 'Analytics & Tracking', item: 'Facebook Pixel or other trackers installed (if required)' },
+      { category: 'Analytics & Tracking', item: 'Conversion goals/events are tracked' },
+    ];
 
-            doc.setFont('helvetica', '');
-            doc.setFontSize(16);
-            doc.text('Website Quality Assurance Report', 40, 40);
-            doc.setFontSize(11);
-            doc.text(`Client/Organization: ${client}`, 40, 60);
-            doc.text(`Website: ${site}`, 40, 75);
-            doc.text(`QA Analyst: ${qa}`, 40, 90);
-            doc.text(`Date: ${date}`, 40, 105);
-            doc.text(`Overall Rating: ${rating}/10`, 40, 120);
+    const tbody = document.querySelector('#qaTable tbody');
+    checklist.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${item.category}</td>
+        <td>${item.item}</td>
+        <td>
+          <select class="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Done</option>
+            <option>N/A</option>
+          </select>
+        </td>
+        <td contenteditable="true" class="comments"></td>`;
+      tbody.appendChild(tr);
+    });
 
-            doc.setFontSize(12);
-            doc.text('General Observations:', 40, 145);
-            doc.setFontSize(10);
-            doc.text(obs, 40, 160, { maxWidth: 500 });
+    // ===== Logo upload & preview for header (and PDF) =====
+    let logoDataUrl = '';
+    const logoInput = document.getElementById('logoInput');
+    const brandLogo = document.getElementById('brandLogo');
+    logoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { logoDataUrl = reader.result; brandLogo.src = logoDataUrl; };
+      reader.readAsDataURL(file);
+    });
 
-            let y = 200;
-            doc.setFontSize(13);
-            doc.text('Functional Requirements Checklist', 40, y);
-            y += 20;
+    // ===== Scoring & grade =====
+    function computeScore(){
+      const rows = [...document.querySelectorAll('#qaTable tbody tr')];
+      let earned = 0, total = rows.length; // N/A counts as 0 by your spec
+      rows.forEach(r => {
+        const status = r.querySelector('select').value;
+        if(status === 'Done') earned += 1;
+        else if(status === 'In Progress') earned += .5;
+        else earned += 0; // Pending or N/A
+      });
+      const pct = Math.round((earned/total)*100);
+      let grade='Not Rated', cls='';
+      if(pct>=90){ grade='Excellent (A)'; cls='ok'; }
+      else if(pct>=75){ grade='Good (B)'; cls='ok'; }
+      else if(pct>=50){ grade='Fair (C)'; cls='warn'; }
+      else { grade='Needs Improvement (D)'; cls='bad'; }
+      return {pct, grade, cls};
+    }
 
-            const rows = document.querySelectorAll('#qaTable tbody tr');
-            doc.setFontSize(10);
-            rows.forEach((r, i) => {
-                const cols = r.querySelectorAll('td');
-                const line = `${cols[0].innerText}. [${cols[1].innerText}] ${cols[2].innerText} — Status: ${cols[3].querySelector('select').value}`;
-                doc.text(line, 40, y, { maxWidth: 520 });
-                y += 16;
-                if (y > 760) { doc.addPage(); y = 40; }
-            });
-            doc.save(`${client.replace(/\s+/g, '_')}_QA_Report.pdf`);
-        });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    function updateScoreUI(){
+      const {pct, grade, cls} = computeScore();
+      document.getElementById('meter').style.width = pct+'%';
+      const b = document.getElementById('gradeBadge');
+      b.textContent = `Score: ${pct}% — ${grade}`;
+      b.className = `badge ${cls}`;
+    }
+
+    tbody.addEventListener('change', e=>{ if(e.target.matches('select.status')) updateScoreUI(); });
+    updateScoreUI();
+
+    // ===== Export CSV =====
+    document.getElementById('exportCsv').addEventListener('click', ()=>{
+      const rows = [['#','Category','Checklist Item','Status','Comments']];
+      document.querySelectorAll('#qaTable tbody tr').forEach(tr=>{
+        const tds = tr.querySelectorAll('td');
+        rows.push([
+          tds[0].innerText, tds[1].innerText, tds[2].innerText,
+          tr.querySelector('select').value,
+          tr.querySelector('.comments').innerText.replace(/\n/g,' ')
+        ]);
+      });
+      const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'Website_QA_Checklist.csv';
+      a.click();
+    });
+
+    // ===== PDF (Modern, with logo, grading, and table) =====
+    document.getElementById('downloadPDF').addEventListener('click', ()=>{
+      const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'pt',format:'a4'});
+      const margin = 40; let y = margin;
+
+      // Header bar
+      doc.setFillColor(15,23,42); // #0f172a
+      doc.rect(0,0, doc.internal.pageSize.getWidth(), 70, 'F');
+
+      // Logo (left)
+      if(logoDataUrl){ try{ doc.addImage(logoDataUrl, 'PNG', margin, 18, 120, 34, undefined, 'FAST'); }catch(e){} }
+
+      // Title on right side of header
+      doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255); doc.setFontSize(16);
+      doc.text('Website QA Report', doc.internal.pageSize.getWidth()-margin-200, 32, {align:'left'});
+      doc.setFont('helvetica',''); doc.setFontSize(10);
+      const {pct, grade} = computeScore();
+      doc.text(`Overall: ${pct}% — ${grade}`, doc.internal.pageSize.getWidth()-margin-200, 48);
+
+      y = 90; // content start
+
+      // Client block
+      const site = document.getElementById('siteName').value || 'N/A';
+      const client = document.getElementById('clientName').value || 'N/A';
+      const qa = document.getElementById('qaName').value || 'N/A';
+      const date = document.getElementById('reviewDate').value || new Date().toLocaleDateString();
+      const rating = document.getElementById('rating').value || 'N/A';
+      const obs = document.getElementById('observations').value || '';
+
+      doc.setTextColor(17,24,39); // titles
+      doc.setFont('helvetica','bold'); doc.setFontSize(12);
+      doc.text('Client & QA Details', margin, y); y+=8;
+      doc.setDrawColor(203,213,225); doc.line(margin, y, doc.internal.pageSize.getWidth()-margin, y); y+=10;
+
+      doc.setFont('helvetica',''); doc.setFontSize(10); doc.setTextColor(31,41,55);
+      const left = [
+        `Client/Organization: ${client}`,
+        `Website: ${site}`
+      ];
+      const right = [
+        `QA Analyst: ${qa}`,
+        `Date: ${date}`
+      ];
+      left.forEach((t,i)=> doc.text(t, margin, y + (i*14)) );
+      right.forEach((t,i)=> doc.text(t, doc.internal.pageSize.getWidth()/2, y + (i*14)) );
+      y += 32;
+      doc.text(`Manual Rating: ${rating}/10`, margin, y); y+=16;
+
+      // Observations box
+      doc.setFont('helvetica','bold'); doc.text('General Observations', margin, y); y+=8;
+      doc.setFont('helvetica','');
+      doc.setTextColor(55,65,81);
+      doc.setDrawColor(226,232,240);
+      doc.rect(margin, y, doc.internal.pageSize.getWidth()-margin*2, 60);
+      doc.text(doc.splitTextToSize(obs, doc.internal.pageSize.getWidth()-margin*2-12), margin+8, y+16);
+      y += 80;
+
+      // Checklist table via autoTable
+      const body = [];
+      document.querySelectorAll('#qaTable tbody tr').forEach(tr=>{
+        const tds = tr.querySelectorAll('td');
+        body.push([
+          tds[0].innerText, tds[1].innerText, tds[2].innerText,
+          tr.querySelector('select').value,
+          tr.querySelector('.comments').innerText
+        ]);
+      });
+
+      doc.autoTable({
+        startY: y,
+        head: [["#","Category","Checklist Item","Status","Comments"]],
+        body,
+        styles:{fontSize:9, cellPadding:5, lineColor:[203,213,225], lineWidth:0.5},
+        headStyles:{fillColor:[15,23,42], textColor:[255,255,255]},
+        alternateRowStyles:{fillColor:[248,250,252]},
+        columnStyles:{0:{cellWidth:24},1:{cellWidth:130},3:{cellWidth:90},4:{cellWidth:160}},
+        didDrawPage: function(data){
+          // footer
+          const str = 'Generated by BrightPath QA System © 2025';
+          doc.setFontSize(9); doc.setTextColor(148,163,184);
+          doc.text(str, margin, doc.internal.pageSize.getHeight()-12);
+        }
+      });
+
+      doc.save((client||'Client')+'_QA_Report.pdf');
+    });
+
+    // initial logo preview from empty (optional)
+    brandLogo.src = logoDataUrl;
+  </script>
 </body>
-
 </html>
